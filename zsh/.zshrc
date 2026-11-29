@@ -148,8 +148,13 @@ _dotfiles_update() {
     if [[ "$before" != "$after" ]]; then
       if command -v stow >/dev/null; then
         local -a pkgs=("$DOTFILES"/*(/N:t))
-        stow -d "$DOTFILES" -t "$HOME" -R $pkgs >>"$log" 2>&1
-        print -r -- "updated $before -> $after; restowed ${(j:, :)pkgs}" >>"$log"
+        # Finder drops .DS_Store into package dirs, and any conflict aborts the whole restow
+        if stow -d "$DOTFILES" -t "$HOME" --ignore='\.DS_Store' -R $pkgs >>"$log" 2>&1; then
+          print -r -- "updated $before -> $after; restowed ${(j:, :)pkgs}" >>"$log"
+        else
+          print -r -- "updated $before -> $after; restow FAILED" >>"$log"
+          print -P "\n%F{red}dotfiles: restow failed, see ${log/#$HOME/~}%f" >/dev/tty
+        fi
       fi
       print -P "\n%F{green}dotfiles: updated ${before:0:7}..${after:0:7}, open a new shell to load%f" >/dev/tty
     fi
