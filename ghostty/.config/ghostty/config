@@ -5,10 +5,10 @@ copy-on-select = clipboard
 shell-integration-features = no-cursor,ssh-env,ssh-terminfo,sudo
 font-family = "JetBrainsMono Nerd Font Mono"
 font-style = Regular
-font-size = 13
+font-size = 12
 
 theme = OMTheme
-background-opacity = 0.97
+background-opacity = 1
 background-blur = 20
 background-opacity-cells = false
 

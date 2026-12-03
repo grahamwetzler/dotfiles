@@ -8,15 +8,16 @@ agent_notes = false
 copy_decorations = false
 cursor_line = "row"
 
-# OMTheme (see nvim/lua/omtheme/palette.lua, ghostty/themes/OMTheme):
+# OMTheme (see nvim/lua/omtheme/palette.lua, ghostty/themes/OMTheme,
+# claude/.claude/themes/omtheme.json):
 # Dracula syntax on darker surfaces.
 [themes.omtheme]
 label = "OMTheme"
 base = "dracula"
 background = "#13141f"
-panel = "#12131d"
-panelAlt = "#181928"
-border = "#282a36"
+panel = "#1a1b28"
+panelAlt = "#262837"
+border = "#44475a"
 accent = "#bd93f9"
 accentMuted = "#44475a"
 text = "#f8f8f2"
@@ -25,11 +26,11 @@ contextBg = "#13141f"
 contextContentBg = "#13141f"
 lineNumberBg = "#13141f"
 lineNumberFg = "#6272a4"
-selectedHunk = "#181928"
-addedBg = "#1c362d"
-addedContentBg = "#245439"
-removedBg = "#361e27"
-removedContentBg = "#55262e"
+selectedHunk = "#262837"
+addedBg = "#0e2705"
+addedContentBg = "#1d450f"
+removedBg = "#370603"
+removedContentBg = "#540d06"
 addedSignColor = "#50fa7b"
 removedSignColor = "#ff5555"
 fileNew = "#50fa7b"
