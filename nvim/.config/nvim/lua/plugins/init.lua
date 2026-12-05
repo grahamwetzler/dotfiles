@@ -71,6 +71,7 @@ return {
     config = function()
       require("nvim-treesitter").install({
         "python", "javascript", "typescript", "sql", "yaml", "json", "markdown",
+        "go", "gomod", "gosum", "gowork",
       })
       vim.api.nvim_create_autocmd("FileType", {
         callback = function() pcall(vim.treesitter.start) end,
