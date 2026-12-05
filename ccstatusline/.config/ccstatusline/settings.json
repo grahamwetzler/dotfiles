@@ -98,11 +98,19 @@
         "type": "git-branch",
         "color": "brightGreen",
         "bold": true
+      },
+      {
+        "id": "97919ac7-d687-45fe-8f8e-3c01b7fa430c",
+        "type": "git-ahead-behind",
+        "color": "brightCyan"
+      },
+      {
+        "id": "73afa3ae-8a5c-45f4-96aa-d50573405f8e",
+        "type": "git-changes",
+        "color": "brightBlack"
       }
     ]
   ],
-  "flexMode": "full-minus-40",
-  "compactThreshold": 60,
   "colorLevel": 3,
   "defaultSeparator": "·",
   "defaultPadding": " ",
