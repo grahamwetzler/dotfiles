@@ -31,3 +31,6 @@
 	autoStash = true
 [credential]
 	helper = osxkeychain
+# Machine-local overrides (e.g. signing without 1Password); must stay last.
+[include]
+	path = ~/.gitconfig.local
