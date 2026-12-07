@@ -87,6 +87,12 @@ vim.api.nvim_create_autocmd({"InsertLeave", "TextChanged"}, {
   command = "silent! write",
 })
 
+-- Auto save all modified buffers when Neovim loses focus or you switch buffers (like VS Code's onFocusChange)
+vim.api.nvim_create_autocmd({"FocusLost", "BufLeave"}, {
+  pattern = "*",
+  command = "silent! wall",
+})
+
 -- Highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function() vim.hl.on_yank() end,
