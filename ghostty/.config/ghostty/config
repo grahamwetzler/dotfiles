@@ -21,3 +21,5 @@ window-padding-y = 10
 macos-titlebar-style = transparent
 macos-option-as-alt = left
 window-save-state = always
+
+keybind = super+enter=unbind
