@@ -17,8 +17,8 @@ Each top-level directory is a stow package whose contents mirror `$HOME`.
 | `homebrew`    | `~/.Brewfile` of formulae, casks, and taps                              |
 | `hunk`        | hunk                                                                    |
 | `nvim`        | Neovim config (lazy.nvim) and a custom OMTheme colorscheme              |
-| `openlogi`    | OpenLogi settings for the MX Master 3 (button bindings, scrolling)      |
 | `oh-my-posh`  | [Oh My Posh](https://ohmyposh.dev) prompt                               |
+| `openlogi`    | OpenLogi settings for the MX Master 3 (button bindings, scrolling)      |
 | [`paperless`](paperless/README.md) | LaunchAgent that uploads `~/Inbox` to Paperless, then trashes the files |
 | `rex`         | Rex terminal key bindings (`init.lua`)                                  |
 | `timemachine` | `tm-exclude` script that applies Time Machine exclusions for caches     |
