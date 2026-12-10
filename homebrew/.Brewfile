@@ -1,8 +1,11 @@
+tap "anomalyco/tap"
 tap "can1357/tap"
 tap "darrylmorley/whatcable"
 tap "docker/tap", trusted: true
 tap "kenn-io/tap"
 tap "xcodesorg/made", trusted: { formulae: ["xcodes"] }
+# Official Amazon AWS command-line interface
+brew "awscli"
 # B2 Cloud Storage Command-Line Tools
 brew "b2-tools"
 # Clone of cat(1) with syntax highlighting and Git integration
@@ -37,6 +40,8 @@ brew "go"
 brew "herdr"
 # Simple terminal UI for git commands
 brew "lazygit"
+# Archive a lifetime of email and chat with offline search and analytics
+brew "msgvault"
 # Deep clean and optimize your Mac
 brew "mole"
 # Ambitious Vim-fork focused on extensibility and agility
@@ -45,6 +50,8 @@ brew "neovim"
 brew "tree-sitter-cli"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node"
+# Drop-in replacement for Terraform. Infrastructure as Code Tool
+brew "opentofu"
 # Prompt theme engine for any shell
 brew "oh-my-posh"
 # Fast, efficient and secure backup program
@@ -71,9 +78,15 @@ cask "1password-cli"
 cask "codex"
 # Menu bar app for tracking agentic coding limits and usage
 cask "codexbar"
+# JetBrains Mono patched with Nerd Fonts developer icons
+cask "font-jetbrains-mono-nerd-font"
 cask "font-jetbrains-maple-mono-nf"
+# Local-first alternative to Logitech Options+ for HID++ devices
+cask "openlogi"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
+# Local voice dictation
+cask "anomalyco/tap/hex", trusted: true
 # Build, run, and govern agents across the software development lifecycle
 cask "docker/tap/sbx", trusted: true
 # Menu bar app for USB-C cable diagnostics
