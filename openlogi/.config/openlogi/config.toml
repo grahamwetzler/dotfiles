@@ -3,6 +3,7 @@ schema_version = 11
 [devices."unit:59441460"]
 invert_scroll = true
 scroll_resolution = "high"
+dpi = 1000
 
 [app_settings]
 launch_at_login = true
@@ -108,15 +109,28 @@ sidetone = false
 [devices."unit:59441460".bindings]
 ThumbwheelScrollUp = "HorizontalScrollLeft"
 ThumbwheelScrollDown = "HorizontalScrollRight"
+GestureButton= "MissionControl"
 
 [devices."unit:59441460".bindings.DpiToggle ]
 CustomShortcut = "Cmd+H"
 
-[devices."unit:59441460".bindings.GestureButton]
+[devices."unit:59441460".disabled_gestures.GestureButton]
 Up = "MissionControl"
 Down = "ShowDesktop"
 Left = "PrevTab"
 Right = "NextTab"
 Click = "MissionControl"
+
+[devices."unit:59441460".action_ring]
+enabled = true
+haptics = true
+size = "medium"
+
+[devices."unit:59441460".action_ring.default]
+
+[devices."unit:59441460".smartshift]
+mode = "ratchet"
+auto_disengage = 18
+tunable_torque = 0
 
 [keyboard]
