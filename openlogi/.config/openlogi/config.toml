@@ -2,6 +2,7 @@ schema_version = 11
 
 [devices."unit:59441460"]
 invert_scroll = true
+scroll_resolution = "high"
 
 [app_settings]
 launch_at_login = true
@@ -11,11 +12,11 @@ update_prompt_seen = true
 show_in_menu_bar = true
 capture_mouse_events = true
 smooth_scroll = false
-vertical_scroll_sensitivity = 3
+vertical_scroll_sensitivity = 2
 app_icon = "openlogi"
 auto_download_assets = true
 asset_source = "automatic"
-thumbwheel_sensitivity = 7
+thumbwheel_sensitivity = 24
 appearance = "system"
 ui_scale = "normal"
 device_view_mode = "grid"
@@ -105,8 +106,8 @@ button_spy = false
 sidetone = false
 
 [devices."unit:59441460".bindings]
-ThumbwheelScrollUp = "HorizontalScrollRight"
-ThumbwheelScrollDown = "HorizontalScrollLeft"
+ThumbwheelScrollUp = "HorizontalScrollLeft"
+ThumbwheelScrollDown = "HorizontalScrollRight"
 
 [devices."unit:59441460".bindings.DpiToggle ]
 CustomShortcut = "Cmd+H"

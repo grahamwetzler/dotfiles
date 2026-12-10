@@ -5,3 +5,4 @@
 hunk/.config/hunk/state.json
 # roborev snapshots
 /.roborev/
+openlogi/.config/openlogi/config.toml.lock
