@@ -13,7 +13,7 @@ update_prompt_seen = true
 show_in_menu_bar = false
 capture_mouse_events = true
 smooth_scroll = false
-vertical_scroll_sensitivity = 2
+vertical_scroll_sensitivity = 1
 app_icon = "openlogi"
 auto_download_assets = true
 asset_source = "automatic"
@@ -25,6 +25,7 @@ mouse_profile_target = "pointer"
 low_battery_notifications = true
 lock_key_notifications = true
 animate_desktop_switch = true
+update_channel = "stable"
 
 [devices."unit:59441460".identity]
 display_name = "MX Master 3"
@@ -35,9 +36,9 @@ kind = "mouse"
 enabled = false
 pixels_per_notch = 28
 glide_shape = "smooth"
-max_glide_speed = 8000
+max_glide_speed = 15000
 glide_ms = 400
-repeat_boost = 135
+repeat_boost = 100
 
 [devices."unit:59441460".identity.model_info]
 entity_count = 3
@@ -130,7 +131,15 @@ size = "medium"
 
 [devices."unit:59441460".smartshift]
 mode = "ratchet"
-auto_disengage = 18
+auto_disengage = 11
 tunable_torque = 0
+
+[devices."unit:59441460".momentum_scrolling]
+enabled = false
+pixels_per_notch = 28
+glide_shape = "sharp"
+max_glide_speed = 15000
+glide_ms = 400
+repeat_boost = 100
 
 [keyboard]
