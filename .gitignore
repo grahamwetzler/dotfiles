@@ -6,3 +6,6 @@ hunk/.config/hunk/state.json
 # roborev snapshots
 /.roborev/
 openlogi/.config/openlogi/config.toml.lock
+# Spaceman keeps logs and window state beside its config
+/spaceman/Library/Application Support/Spaceman/*
+!/spaceman/Library/Application Support/Spaceman/config.toml

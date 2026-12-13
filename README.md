@@ -21,6 +21,7 @@ Each top-level directory is a stow package whose contents mirror `$HOME`.
 | `openlogi`    | OpenLogi settings for the MX Master 3 (button bindings, scrolling)      |
 | [`paperless`](paperless/README.md) | LaunchAgent that uploads `~/Inbox` to Paperless, then trashes the files |
 | `rex`         | Rex terminal key bindings (`init.lua`)                                  |
+| `spaceman`    | Spaceman tiling window manager settings (window rules, max width)        |
 | `timemachine` | `tm-exclude` script that applies Time Machine exclusions for caches     |
 | `zsh`         | `.zshrc`                                                                |
 

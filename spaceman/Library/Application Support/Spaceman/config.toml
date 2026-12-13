@@ -1,0 +1,29 @@
+# Spaceman configuration.
+version = 1
+
+[[rules]]
+bundle_id = "com.culturedcode.ThingsMac"
+action = "float"
+
+[[rules]]
+bundle_id = "com.google.Chrome"
+action = "float"
+
+[[rules]]
+bundle_id = "com.hnc.Discord"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.finder"
+action = "float"
+
+[[rules]]
+bundle_id = "com.bambulab.bambu-studio"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.mail"
+action = "float"
+
+[settings]
+single_window_max_width = 1920

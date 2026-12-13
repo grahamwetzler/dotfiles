@@ -87,6 +87,8 @@ cask "openlogi"
 cask "ghostty"
 # Local voice dictation
 cask "anomalyco/tap/hex", trusted: true
+# Tiling window manager with stable logical windows
+cask "anomalyco/tap/spaceman", trusted: true
 # Build, run, and govern agents across the software development lifecycle
 cask "docker/tap/sbx", trusted: true
 # Menu bar app for USB-C cable diagnostics
