@@ -10,10 +10,6 @@ bundle_id = "com.google.Chrome"
 action = "float"
 
 [[rules]]
-bundle_id = "com.hnc.Discord"
-action = "float"
-
-[[rules]]
 bundle_id = "com.apple.finder"
 action = "float"
 
@@ -36,3 +32,4 @@ workspace = 1
 
 [settings]
 single_window_max_width = 1920
+hud_position = "top"
