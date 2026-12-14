@@ -13,14 +13,21 @@ A LaunchAgent that uploads anything dropped in `~/Inbox` to
 Stow links both files, and the Brewfile installs `uv`, but the job also needs its
 settings and loading:
 
-1. Store the Paperless URL and API token in the keychain (each prompts for its value):
+1. In Pangolin, create a shareable link for the Paperless resource and copy the token
+   ID and token from its **Access Token Usage** section, which is only shown once. If
+   the link expires, uploads stop until it's replaced.
+
+2. Store the Paperless URL and API token, and the Pangolin token, in the keychain (each
+   prompts for its value; add `-U` to replace an existing one):
 
    ```sh
    security add-generic-password -s paperless-inbox -a url -w
    security add-generic-password -s paperless-inbox -a api-token -w
+   security add-generic-password -s paperless-inbox -a pangolin-token-id -w
+   security add-generic-password -s paperless-inbox -a pangolin-token -w
    ```
 
-2. Create the inbox and load the job:
+3. Create the inbox and load the job:
 
    ```sh
    mkdir -p ~/Inbox
@@ -64,9 +71,10 @@ The log is `~/Library/Logs/paperless-inbox.log`.
   fires there, even with Full Disk Access granted to `uv`.
 - **Paperless must reject duplicates.** Since v3 it accepts them unless
   `PAPERLESS_CONSUMER_DELETE_DUPLICATES=true` is set on the server.
-- **The proxy in front of Paperless must let `/api/` through** with just the token.
+- **Two tokens are checked on every request:** Pangolin's, then Paperless's. The log
+  says which one was rejected.
 
-The keychain settings can be overridden with `PAPERLESS_URL` and `PAPERLESS_TOKEN`,
-and the folders with `PAPERLESS_INBOX` and `PAPERLESS_FAILED_DIR`. If you change the
-inbox, also change `QueueDirectories` in the plist, since that's the folder launchd
-actually watches.
+The keychain settings can be overridden with `PAPERLESS_URL`, `PAPERLESS_TOKEN`,
+`PANGOLIN_TOKEN_ID` and `PANGOLIN_TOKEN`, and the folders with `PAPERLESS_INBOX` and
+`PAPERLESS_FAILED_DIR`. If you change the inbox, also change `QueueDirectories` in the
+plist, since that's the folder launchd actually watches.

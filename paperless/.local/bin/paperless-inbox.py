@@ -136,7 +136,7 @@ def wait_for_task(client: httpx.Client, task_id: str) -> int:
 
 
 class Unreachable(Exception):
-    """Paperless is down or refused the token; give up on this run."""
+    """Paperless is down, or it or Pangolin refused our token; give up on this run."""
 
 
 def move_to_failed(path: Path) -> None:
@@ -173,7 +173,10 @@ def process(client: httpx.Client, path: Path) -> bool:
         return True
     except httpx.HTTPStatusError as e:
         if e.response.status_code in (401, 403):
-            raise Unreachable(f"Paperless rejected the API token ({e.response.status_code})")
+            # Paperless's API explains itself in JSON; Pangolin's refusal is plain text
+            is_json = "json" in e.response.headers.get("content-type", "")
+            refused = "Paperless rejected the API token" if is_json else "Pangolin rejected the access token"
+            raise Unreachable(f"{refused} ({e.response.status_code})")
         log(f"{name}: {e}; will retry")
         return False
     except httpx.TransportError as e:
@@ -205,13 +208,17 @@ def main() -> int:
 
     try:
         url = setting("PAPERLESS_URL", "url").rstrip("/")
-        token = setting("PAPERLESS_TOKEN", "api-token")
+        headers = {
+            "Authorization": f"Token {setting('PAPERLESS_TOKEN', 'api-token')}",
+            # Pangolin, the proxy in front of Paperless, checks these on every request
+            "P-Access-Token-Id": setting("PANGOLIN_TOKEN_ID", "pangolin-token-id"),
+            "P-Access-Token": setting("PANGOLIN_TOKEN", "pangolin-token"),
+        }
     except LookupError as e:
         log(str(e))
         return 1
 
     status = 0
-    headers = {"Authorization": f"Token {token}"}
     with httpx.Client(base_url=url, headers=headers, timeout=60) as client:
         for entry in entries:
             if entry.name.startswith("."):
