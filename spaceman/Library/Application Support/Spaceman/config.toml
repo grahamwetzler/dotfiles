@@ -30,6 +30,10 @@ bundle_id = "com.superlogical.rex"
 action = "route"
 workspace = 1
 
+[[rules]]
+bundle_id = "com.hnc.Discord"
+action = "float"
+
 [settings]
 single_window_max_width = 1920
 hud_position = "top"
