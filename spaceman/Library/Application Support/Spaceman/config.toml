@@ -6,10 +6,6 @@ bundle_id = "com.culturedcode.ThingsMac"
 action = "float"
 
 [[rules]]
-bundle_id = "com.google.Chrome"
-action = "float"
-
-[[rules]]
 bundle_id = "com.apple.finder"
 action = "float"
 
@@ -19,16 +15,17 @@ action = "float"
 
 [[rules]]
 bundle_id = "com.apple.mail"
-action = "float"
+action = "route"
+workspace = 3
 
 [[rules]]
 bundle_id = "com.apple.ScreenSharing"
 action = "float"
 
 [[rules]]
-bundle_id = "com.superlogical.rex"
+bundle_id = "com.apple.iCal"
 action = "route"
-workspace = 1
+workspace = 3
 
 [[rules]]
 bundle_id = "com.hnc.Discord"
