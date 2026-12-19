@@ -26,6 +26,8 @@ import httpx
 INBOX = Path(os.environ.get("PAPERLESS_INBOX", "~/Inbox")).expanduser()
 FAILED_DIR = Path(os.environ.get("PAPERLESS_FAILED_DIR", "~/Inbox Failed")).expanduser()
 KEYCHAIN_SERVICE = os.environ.get("KEYCHAIN_SERVICE", "paperless-inbox")
+# Shared with other tools, and synced from 1Password by op-keychain-sync
+API_KEY_SERVICE = "paperless-api-key"
 
 # A file modified this recently may still be mid-copy or mid-download
 SETTLE_SECONDS = 10
@@ -43,16 +45,16 @@ def log(msg: str) -> None:
     print(f"{datetime.now():%F %T} {msg}", flush=True)
 
 
-def setting(env_var: str, account: str) -> str:
+def setting(env_var: str, account: str, service: str = KEYCHAIN_SERVICE) -> str:
     """Read a setting from the environment, else from the keychain."""
     if value := os.environ.get(env_var):
         return value
     result = subprocess.run(
-        ["/usr/bin/security", "find-generic-password", "-s", KEYCHAIN_SERVICE, "-a", account, "-w"],
+        ["/usr/bin/security", "find-generic-password", "-s", service, "-a", account, "-w"],
         capture_output=True, text=True,
     )
     if result.returncode != 0:
-        raise LookupError(f"no {account!r} in keychain service {KEYCHAIN_SERVICE!r}, and ${env_var} is unset")
+        raise LookupError(f"no {account!r} in keychain service {service!r}, and ${env_var} is unset")
     return result.stdout.strip()
 
 
@@ -209,7 +211,7 @@ def main() -> int:
     try:
         url = setting("PAPERLESS_URL", "url").rstrip("/")
         headers = {
-            "Authorization": f"Token {setting('PAPERLESS_TOKEN', 'api-token')}",
+            "Authorization": f"Token {setting('PAPERLESS_TOKEN', 'graham', API_KEY_SERVICE)}",
             # Pangolin, the proxy in front of Paperless, checks these on every request
             "P-Access-Token-Id": setting("PANGOLIN_TOKEN_ID", "pangolin-token-id"),
             "P-Access-Token": setting("PANGOLIN_TOKEN", "pangolin-token"),

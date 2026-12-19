@@ -17,12 +17,14 @@ settings and loading:
    ID and token from its **Access Token Usage** section, which is only shown once. If
    the link expires, uploads stop until it's replaced.
 
-2. Store the Paperless URL and API token, and the Pangolin token, in the keychain (each
-   prompts for its value; add `-U` to replace an existing one):
+2. Run `op-keychain-sync` to copy the Paperless API token from 1Password to the
+   keychain, as `paperless-api-key`. Run it again whenever the token changes.
+
+   Store the Paperless URL and the Pangolin token by hand (each prompts for its value;
+   add `-U` to replace an existing one):
 
    ```sh
    security add-generic-password -s paperless-inbox -a url -w
-   security add-generic-password -s paperless-inbox -a api-token -w
    security add-generic-password -s paperless-inbox -a pangolin-token-id -w
    security add-generic-password -s paperless-inbox -a pangolin-token -w
    ```

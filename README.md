@@ -16,6 +16,7 @@ Each top-level directory is a stow package whose contents mirror `$HOME`.
 | `herdr`       | herdr                                                                   |
 | `homebrew`    | `~/.Brewfile` of formulae, casks, and taps                              |
 | `hunk`        | hunk                                                                    |
+| `keychain`    | `op-keychain-sync` script that copies chosen 1Password fields to the keychain |
 | `nvim`        | Neovim config (lazy.nvim) and a custom OMTheme colorscheme              |
 | `oh-my-posh`  | [Oh My Posh](https://ohmyposh.dev) prompt                               |
 | `openlogi`    | OpenLogi settings for the MX Master 3 (button bindings, scrolling)      |
