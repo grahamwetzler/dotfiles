@@ -14,18 +14,8 @@ bundle_id = "com.bambulab.bambu-studio"
 action = "float"
 
 [[rules]]
-bundle_id = "com.apple.mail"
-action = "route"
-workspace = 3
-
-[[rules]]
 bundle_id = "com.apple.ScreenSharing"
 action = "float"
-
-[[rules]]
-bundle_id = "com.apple.iCal"
-action = "route"
-workspace = 3
 
 [[rules]]
 bundle_id = "com.hnc.Discord"
