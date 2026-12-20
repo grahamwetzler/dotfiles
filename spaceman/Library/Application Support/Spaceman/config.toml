@@ -17,10 +17,6 @@ action = "float"
 bundle_id = "com.apple.ScreenSharing"
 action = "float"
 
-[[rules]]
-bundle_id = "com.hnc.Discord"
-action = "float"
-
 [settings]
 single_window_max_width = 1920
 hud_position = "top"
