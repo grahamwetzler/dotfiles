@@ -1,0 +1,70 @@
+#!/bin/zsh
+# Fast-forward the dotfiles repo and re-stow its packages. Run hourly by the
+# net.wetzler.dotfiles-update LaunchAgent; safe to run by hand.
+#
+# Skips a dirty tree or a branch without an upstream. Posts a notification when
+# new commits land, and when a pull starts failing (not on every failed retry,
+# so being offline for a day doesn't mean 24 alerts).
+
+emulate -L zsh
+zmodload zsh/datetime
+
+DOTFILES="${DOTFILES:-$HOME/dotfiles}"
+state="${XDG_CACHE_HOME:-$HOME/.cache}/dotfiles-update"
+failing="$state/failing"
+mkdir -p "$state"
+
+log() { print -r -- "$(strftime '%F %T') $*"; }
+
+notify() {
+  osascript - "$1" <<'EOF' >/dev/null 2>&1
+on run argv
+  display notification (item 1 of argv) with title "dotfiles"
+end run
+EOF
+}
+
+fail() {
+  log "FAILED: $1"
+  [[ -e "$failing" ]] || notify "$1, see ~/Library/Logs/dotfiles-update.log"
+  touch "$failing"
+  exit 1
+}
+
+[[ -d "$DOTFILES/.git" ]] || fail "$DOTFILES is not a git repo"
+
+# Leave local work alone
+if ! git -C "$DOTFILES" diff --quiet --ignore-submodules HEAD 2>/dev/null; then
+  log "skipped: uncommitted changes"
+  exit 0
+fi
+if ! git -C "$DOTFILES" rev-parse --abbrev-ref '@{upstream}' >/dev/null 2>&1; then
+  log "skipped: branch has no upstream"
+  exit 0
+fi
+
+before=$(git -C "$DOTFILES" rev-parse HEAD)
+if ! out=$(GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND='ssh -oBatchMode=yes' \
+    git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=15 \
+        -C "$DOTFILES" pull --ff-only --quiet 2>&1); then
+  print -r -- "$out"
+  fail "pull failed"
+fi
+[[ -n "$out" ]] && print -r -- "$out"
+rm -f "$failing"
+
+after=$(git -C "$DOTFILES" rev-parse HEAD)
+[[ "$before" == "$after" ]] && exit 0
+
+# New commits may add files or packages that aren't symlinked yet. Restow only
+# the packages git tracks; Finder drops .DS_Store into package dirs, and any
+# conflict aborts the whole restow.
+pkgs=(${(f)"$(git -C "$DOTFILES" ls-tree -d --name-only HEAD)"})
+if ! stow -d "$DOTFILES" -t "$HOME" --ignore='\.DS_Store' -R $pkgs; then
+  log "updated ${before:0:7}..${after:0:7}; restow FAILED"
+  notify "Updated ${before:0:7}..${after:0:7}, but restow failed, see ~/Library/Logs/dotfiles-update.log"
+  exit 1
+fi
+
+log "updated ${before:0:7}..${after:0:7}; restowed ${(j:, :)pkgs}"
+notify "Updated ${before:0:7}..${after:0:7}, open a new shell to load"

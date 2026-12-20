@@ -11,6 +11,7 @@ Each top-level directory is a stow package whose contents mirror `$HOME`.
 | `ccstatusline` | [ccstatusline](https://github.com/sirmalloc/ccstatusline) for Claude Code |
 | `claude`      | [Claude Code](https://claude.com/claude-code) theme (OMTheme)           |
 | `direnv`      | [direnv](https://direnv.net)                                            |
+| `dotfiles-update` | LaunchAgent that pulls this repo hourly and re-stows every package  |
 | `ghostty`     | [Ghostty](https://ghostty.org) terminal, plus the OMTheme color scheme  |
 | `git`         | Git config and global ignore                                            |
 | `herdr`       | herdr                                                                   |
@@ -34,6 +35,12 @@ OMTheme is my own color scheme, shared across Ghostty, Neovim, and Claude Code.
   `.zshrc` sets `HOMEBREW_BUNDLE_FILE_GLOBAL` so `--global` resolves to
   `~/.Brewfile` (otherwise `~/.homebrew`, Claude Code's trust store, would
   redirect the lookup).
-- **Auto-update:** on shell startup, `.zshrc` pulls this repo in the background
-  (at most every 12h, only when the working tree is clean) and re-stows every
-  package.
+- **Auto-update:** a LaunchAgent runs `~/.local/bin/dotfiles-update` hourly
+  and at login. It fast-forwards this repo (skipping a dirty tree), re-stows
+  every package, and posts a notification when it updates or starts failing.
+  The log is `~/Library/Logs/dotfiles-update.log`. On a new Mac, stow the
+  package and then load it once:
+
+  ```sh
+  launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/net.wetzler.dotfiles-update.plist
+  ```
