@@ -72,7 +72,8 @@ def is_quiet(path: Path) -> bool:
         # A symlink's target is what gets uploaded, so go by its age; a dangling
         # one has no target, so go by the link's own age rather than wait forever
         st = path.stat() if path.exists() else path.lstat()
-        if time.time() - st.st_mtime < SETTLE_SECONDS:
+        # ctime, since downloads and unzipping can set an mtime that's in the future
+        if time.time() - st.st_ctime < SETTLE_SECONDS:
             return False
     except FileNotFoundError:
         # Renamed or removed since it was listed, so something is still changing
