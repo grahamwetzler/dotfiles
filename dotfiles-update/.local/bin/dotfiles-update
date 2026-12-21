@@ -57,10 +57,11 @@ after=$(git -C "$DOTFILES" rev-parse HEAD)
 [[ "$before" == "$after" ]] && exit 0
 
 # New commits may add files or packages that aren't symlinked yet. Restow only
-# the packages git tracks; Finder drops .DS_Store into package dirs, and any
-# conflict aborts the whole restow.
+# the packages git tracks; Finder drops .DS_Store into package dirs, OpenLogi
+# leaves a config.toml.lock, and any conflict aborts the whole restow.
 pkgs=(${(f)"$(git -C "$DOTFILES" ls-tree -d --name-only HEAD)"})
-if ! stow -d "$DOTFILES" -t "$HOME" --ignore='\.DS_Store' -R $pkgs; then
+if ! stow -d "$DOTFILES" -t "$HOME" --ignore='\.DS_Store' \
+    --ignore='config\.toml\.lock' -R $pkgs; then
   log "updated ${before:0:7}..${after:0:7}; restow FAILED"
   notify "Updated ${before:0:7}..${after:0:7}, but restow failed, see ~/Library/Logs/dotfiles-update.log"
   exit 1
