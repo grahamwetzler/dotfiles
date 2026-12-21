@@ -3,6 +3,7 @@ tap "can1357/tap"
 tap "darrylmorley/whatcable"
 tap "docker/tap", trusted: true
 tap "kenn-io/tap"
+tap "stuible/tap"
 tap "xcodesorg/made", trusted: { formulae: ["xcodes"] }
 # Official Amazon AWS command-line interface
 brew "awscli"
@@ -93,5 +94,7 @@ cask "anomalyco/tap/spaceman", trusted: true
 cask "docker/tap/sbx", trusted: true
 # Menu bar app for USB-C cable diagnostics
 cask "darrylmorley/whatcable/whatcable", trusted: true
+# Hides the macOS Protection Override Live Activity and menu bar icon
+cask "stuible/tap/disbar", trusted: true
 uv "compose-farm"
 npm "ccstatusline"
