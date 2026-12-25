@@ -12,6 +12,7 @@ Each top-level directory is a stow package whose contents mirror `$HOME`.
 | `claude`      | [Claude Code](https://claude.com/claude-code) theme (OMTheme)           |
 | `direnv`      | [direnv](https://direnv.net)                                            |
 | `dotfiles-update` | LaunchAgent that pulls this repo hourly and re-stows every package  |
+| [`ethernet-failover`](ethernet-failover/README.md) | Opt-in LaunchAgent that switches to Wi-Fi when Ethernet has link but no traffic |
 | `ghostty`     | [Ghostty](https://ghostty.org) terminal, plus the OMTheme color scheme  |
 | `git`         | Git config and global ignore                                            |
 | `herdr`       | herdr                                                                   |
